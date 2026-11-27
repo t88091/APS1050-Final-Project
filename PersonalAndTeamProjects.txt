@@ -1,0 +1,115 @@
+Final project due: 
+
+TBD
+
+There are three options we envision regarding the final project:
+
+Option 1:
+Research project = Personal project = 40% of grade
+
+Option 2:
+Programming project = Personal or team project = 40% of grade
+
+Option 3:
+Tutorial project: = Personal project = 40% of the grade
+
+
+RESEARCH PROJECT==================================================================================================
+Detailed instructions will be provided in session 6.
+
+RESEARCH PROJECT DELIVERABLE
+
+A reseach paper 
+modelled on a Harvard case (to be distributed) and 
+covering a particular blockchain project.
+The length of the paper should be at least 15 pages,
+and 600 words per page
+(the 15 pages should not include the glossary and endnotes).
+Do not copy and paste the research material to avoid plagiarism issues.
+We check for plagiarism using special software for that purpose.
+A text similarity below 10% is acceptable as per Grammarly.
+A similarity of >>10% is considered as high percentage of plagiarism.
+
+PROGRAMMING PROJECT===============================================================================================
+
+Detailed instructions will be provided in session 6.
+
+PROGRAMMING PROJECT DELIVERABLE
+
+You do not need to program a DApp from scratch and 
+in any case, we provide a minicourse which will teach you all the required programming.
+You can start from a seed DApp that we provide or some other seed DApp.
+(you must attribute your source to avoid the charge of plagiarism)
+If you start from a seed DApp, you must do six major modifications to make the DApp more useful.
+You must list your modifications in your (full page, single spaced) executive summary.
+
+A major modification to a seed DApp involves 
+the addition of a major feature that involves changes at 2 levels:
+
+1. changes on the front-end such as changes to the javascript and HTML rendering, and
+2. changes to the Solidity smart contract such as the modification of old functions (minor features) or 
+the addition of new functions (major features), or the addition of a new contract. 
+
+The new features should make the DApp more useful to the users and 
+you should argue for their introduction in the executive summary.
+A framework change is not required unless you feel it is truly needed, in which case 
+an explanation of the reason for that kind of change will be welcome.
+
+You can also write a tutorial DApp for your own reference in the future.
+In that case you must include a 25 page (600 word per page) tutorial script 
+in addition to the (one-fifth page, single spaced) executive summary.
+Note: the programming code word count does not count towards the 600 word per page wordcount.
+You should explain in detail
+the lines of code that use promises or callbacks and web3, not just
+explain the solidity code.
+
+
+You need to decide if you will:
+Write a tutorial DApp in Python or Javascript
+Program a DApp in Python or Javascript with some other intent
+In either case, the DApp should be written in a
+current version of Truffle 
+(or as current a version as possible that is compatible with your DApp seed)
+using Ganache or Ganache-cli (THIS IS NOT OPTIONAL)
+a current version of web3.
+
+The deliverable is:
+
+1.The DApp (=full Truffle Project Directory)
+2.Detailed setup instructions for setting up and running the DApp,
+including version numbers of:
+
+If using Javascript:
+Node.js version,
+lite-server version,
+Solidity version,
+web3 version,
+Truffle version,
+Ganache version or ganache-cli version
+Front-End Framework (none, JQuery or React)
+
+If using Python:
+Python version,
+flask version,
+simplejson version,
+web3 version (Python)
+Solidity version,
+Truffle version,
+Ganache version or ganache-cli version
+Front-End Framework (none, JQuery or React)
+
+3.A video that shows your operation of the DApp
+4.Can be A (non-tutorial) or B (tutorial):
+A. A full one-page single spaced executive summary that describes 
+what the DApp is,
+what it does and 
+why it is relevant (why it is interesting).
+If you started from a seed DApp, 
+list the additions or changes you made (very important)
+to the original DApp's front-end rendering and back-end programming.
+B. A one-fifth page single spaced executive summary and a min. 25 page (600 word per page) tutorial script
+where the programming code word count does not count towards the 600 word per page wordcount.
+
+
+
+
