@@ -1,0 +1,133 @@
+METAMASK SETUP FOR THE HARDHAT EXERCISES
+(Firefox + current MetaMask, November 2026)
+
+Set up MetaMask ONCE (Part A). The same MetaMask is used by every exercise:
+Pet Shop, HelloWorldUI, MetaCoin, Dapp_mod, Election, Greeter, the IPFS Dapp and
+Andrea Lisi's Example_Dapp.
+Some exercises also need a second account: they tell you to do Part B.
+
+WHY THIS SETUP
+Newer MetaMask is very slow (it takes a long time just to open) if you import Hardhat's
+public test phrase "test test ... junk": it then finds and keeps checking 20 or more
+accounts on many networks. Here you create a NEW, empty wallet instead, import only the
+Hardhat account(s) you need with their private keys, and turn off MetaMask's online
+services ("basic functionality"). MetaMask then opens quickly.
+
+WARNING: this MetaMask is for TESTING ONLY, never for real money. The Hardhat private keys
+below are public (everybody knows them), and with basic functionality off MetaMask does not
+warn you about phishing sites or dangerous transactions.
+If you already use MetaMask in Firefox with real money, use a separate Firefox profile for
+these exercises (type about:profiles in the Firefox address bar -> Create a New Profile).
+
+Use FIREFOX. In our tests MetaMask in Chrome did not show the requests and rejected them
+by itself ("User rejected the request"). In Firefox it worked.
+
+
+PART A: INSTALL AND SET UP METAMASK (once)
+
+1. Make Firefox your DEFAULT BROWSER (Windows Settings -> Apps -> Default apps -> Web browser
+   -> Firefox). npm run dev opens the page in the default browser.
+
+2. Install MetaMask: in Firefox open the menu -> Add-ons and themes, search for MetaMask,
+   select "MetaMask - Crypto Wallet" (check that the publisher is MetaMask),
+   press Add to Firefox, then Add.
+
+3. Pin MetaMask to the toolbar, so that you can see its fox icon
+   (puzzle-piece Extensions icon -> gear next to MetaMask -> Pin to Toolbar).
+
+4. "Help improve MetaMask": un-check "Gather basic usage data", press Continue.
+
+5. Choose "Create a new wallet" -> "Use a Secret Recovery Phrase".
+   Do NOT choose "I have an existing wallet" and do NOT enter "test test ... junk":
+   that is what makes MetaMask slow.
+
+6. Create a password and confirm it (at least 8 characters; it only unlocks MetaMask
+   on your computer).
+
+7. Reveal the Secret Recovery Phrase, write it down, then confirm it as MetaMask asks.
+   This phrase is YOURS: never share it, and never put it in your homework or in any file
+   you hand in or upload. It only protects an empty test wallet, but you need it if you
+   ever re-install MetaMask.
+
+8. The page "Your wallet is ready!" appears. Do NOT press Done yet.
+   Press "Manage default settings" and:
+   - Privacy (in some versions "Security & privacy"): turn OFF "Basic functionality"
+     and confirm. This is what makes MetaMask fast.
+   - Backup and sync: turn it off.
+   - Networks: press + Add a network and enter:
+       Network name:       Hardhat Local   (any name works)
+       Default RPC URL:    http://127.0.0.1:8545
+       Chain ID:           31337
+       Currency symbol:    ETH
+       Block explorer URL: leave empty
+     and press Save.
+     If MetaMask says "the network name may not correctly match this chain ID. Suggested name:
+     GoChain Testnet" or "Suggested currency symbol: GO", ignore it: chain ID 31337 is also
+     registered to GoChain Testnet, but Hardhat uses it for its local node. Do NOT click the
+     suggestions; keep your name and ETH, and check that the RPC URL is only 127.0.0.1:8545.
+   - Check that Hardhat Local is in the list of networks.
+   Go back to "Your wallet is ready!" and press Done.
+   (If you already pressed Done: menu -> Settings -> Security & privacy -> Basic
+   functionality OFF; and network selector -> Add a custom network.)
+
+9. Import Hardhat Account #0, the account that deploys the contracts.
+   When you run npm run node (in any of the projects), the node prints 20 accounts and their
+   private keys. They are the same on every Hardhat node. The first one is:
+     Account #0:  0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 (10000 ETH)
+     Private Key: 0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
+   In MetaMask click the account name at the top left (Account 1, with a small down arrow):
+   the accounts list opens. Press + Add wallet (or Add account or hardware wallet)
+   -> Import an account -> paste the Private Key above -> Import.
+   MetaMask calls it "Imported Account 1". In the exercises it is called Account 1:
+   address 0xf39F...2266.
+
+10. Hide the empty account of your new wallet, so that you do not select it by mistake:
+    open the accounts list, press the three dots next to "Account 1" (under "Wallet 1")
+    -> Hide account. (MetaMask cannot delete it, only hide it.)
+
+11. Select the Hardhat Local network and Imported Account 1 (0xf39F...2266).
+    While npm run node is running it has 10000 ETH (a little less once it has deployed
+    contracts and paid gas). MetaMask may show $0.00 instead: test ETH has no dollar price.
+
+
+PART B: ADD A SECOND ACCOUNT (only when an exercise asks for it)
+
+HelloWorldUI, MetaCoin, Election and Greeter use a second account, for example to show that
+an account that is not the owner cannot change the greeting. Import Hardhat Account #1 the
+same way as in step 9:
+     Account #1:  0x70997970C51812dc3A010C7d01b50e0d17dc79C8 (10000 ETH)
+     Private Key: 0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d
+accounts list -> + Add wallet -> Import an account -> paste the Private Key -> Import.
+MetaMask calls it "Imported Account 2". In the exercises it is called Account 2:
+address 0x7099...79C8.
+You only do this once: if MetaMask says the account is a duplicate, it is already there.
+
+Switching accounts: click the account name at the top left and click the account you want.
+The ADDRESS (0xf39F...2266 or 0x7099...79C8) is what counts, not the name.
+IMPORTANT: after switching, CONNECT the account to the page. Selecting it in MetaMask is NOT
+enough: MetaMask only tells a page about the accounts you connected to it, so the page keeps
+using the old account. With the new account selected, press Connect when MetaMask says it is
+not connected to localhost:3000; if MetaMask does not offer it, press Connect Wallet on the
+page and approve the account in MetaMask. Then check that the page shows the new address.
+MetaMask stays on the account you used last, IN EVERY EXERCISE: when you are done with
+Account 2, switch back to Account 1 (0xf39F...2266).
+
+
+PART C: EVERY TIME YOU RESTART THE HARDHAT NODE
+
+The Hardhat node keeps everything in memory: after a restart the blockchain is empty.
+Run npm run deploy again, and in MetaMask (with Hardhat Local selected):
+  Settings -> Developer tools -> Delete activity and nonce data
+  (older MetaMask versions: Settings -> Advanced -> Clear activity tab data)
+otherwise you get "nonce too high" errors. You do NOT need to import the accounts again:
+they and the network stay in MetaMask.
+
+
+PART D: IF METAMASK IS SLOW OR MISBEHAVES
+
+- Check that Basic functionality is still OFF (Settings -> Security & privacy).
+- Disable any other wallet extension in this Firefox profile (two wallets make MetaMask leak
+  memory and slow down).
+- Close and reopen Firefox.
+- Last resort: remove MetaMask and do Part A again (and Part B if you need Account 2).
+Sorry, MetaMask is very finicky.

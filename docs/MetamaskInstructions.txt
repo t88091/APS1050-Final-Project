@@ -1,0 +1,103 @@
+Everywhere you find MetaMask instructions in Petshop_Hardhat
+Replace the old MetaMask instructions with these instructions (or a version of them).
+With these instrutions MetaMask is running much faster.
+
+
+Make Firefox the default browser
+Goto Extensions and Themes
+Find more add-ons: Metamask
+Select MetaMask – Crypto Wallet, Add to Firefox
+Add Metamask
+Pin Metamask extension to toolbar
+Help improve Metamask: un-click Gather basic usage data
+Continue
+Create a new wallet
+Use a secret recovery phrase
+Create a new password and confirm password
+Reveal the recovery phrase and copy it
+
+e.g. I copied this phrase:
+1.
+
+mercy
+
+2.
+
+unknown
+
+3.
+
+tenant
+
+4.
+
+february
+
+5.
+
+knife
+
+6.
+
+valve
+
+7.
+
+idle
+
+8.
+
+color
+
+9.
+
+elbow
+
+10.
+
+blade
+
+11.
+
+core
+
+12.
+
+nephew
+
+Continue
+Confirm the recovery phrase
+
+New page: Your wallet is ready: do not press Done yet
+Press Manage default settings
+Privacy: turn off basic functionality
+Backup and Synch: turn off
+Networks: +Add a network
+Enter:
+Network name:      Hardhat Local   (any name works)
+Default RPC URL:   http://127.0.0.1:8545
+Chain ID:          31337
+Currency symbol:   ETH
+Block explorer URL: leave empty
+click Save
+Make sure Hardhat is added to the list of networks
+Backup to: Your wallet is ready!
+press Done
+Press Account1 (upper left) down arrow 
++Add Wallet
+Import an account via a private key
+Enter Hardhat node account 0 private key:
+E.g. in my Hardhat node this is the one:
+Account #0:  0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266 (10000 ETH)
+Private Key: 0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
+import
+Press Imported Account1 (upper left) down arrow 
+Wallet 1: Account !: Hide account
+
+To make MetaMask even faster:
+Delete all testnet networks (except the Hardhat one).
+
+If you are using MetaMask for many DApps in a row,
+before starting on a new DApp:
+GOTO settings>development tools>delete activity and nonce data
+

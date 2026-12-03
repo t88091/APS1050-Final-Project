@@ -1,0 +1,237 @@
+PET SHOP TUTORIAL - HARDHAT 3 + METAMASK VERSION
+
+tested for:
+Hardhat 3.22.0
+Solidity 0.8.28
+Node v24.14.1
+ethers.js 6.17.0 (replaces Web3.js, which was retired in 2025)
+MetaMask (current version) in Firefox
+
+For this homework I want you to run the Pet Shop dapp, adopt a pet, and take print screens of the
+pet adoption transaction in MetaMask and in the Hardhat node terminal.
+I strongly suggest you read this entire note before you start!
+
+ABOUT THIS VERSION
+The original tutorial (https://archive.trufflesuite.com/guides/pet-shop/) used Truffle and Ganache.
+Truffle and Ganache have been retired, so this version uses Hardhat instead:
+  - Truffle (compile, migrate, test)   ->  Hardhat (compile, deploy script, test)
+  - Ganache (local blockchain)         ->  Hardhat node (local blockchain, runs in a terminal)
+The smart contract (Adoption.sol) and the web page work the same way as in the tutorial.
+Read the tutorial anyway: it explains the contract and the web page code step by step.
+The web page now uses the ethers.js library instead of web3.js (retired in 2025);
+Web3_vs_ethers.txt shows how the tutorial's web3 calls are written with ethers.
+
+Use the project folder provided: Petshop_Hardhat
+
+OPENING A TERMINAL IN THE PROJECT FOLDER (Windows)
+Open the Petshop_Hardhat folder in File Explorer, click on the address bar at the top,
+type cmd and press Enter. A terminal (command prompt) opens already in the project folder.
+You will need TWO terminals open at the same time, so do this twice.
+
+SOFTWARE INSTALLATION
+
+Install the nodejs javascript runtime environment (LTS version, 22 or newer):
+https://nodejs.org/en/download/
+In Windows use the .msi installer; it adds node to the Path for you.
+Check it in a new terminal:
+
+node --version
+
+Install the project's packages (Hardhat, ethers, lite-server). In a terminal in the project folder type:
+
+npm install
+
+Everything is installed inside the project (in the node_modules folder). Check Hardhat with:
+
+npx hardhat --version
+
+you should see 3.22.0 (or a newer 3.x)
+
+Run the tests:
+
+npm test
+
+you should see 4 passing tests.
+
+STARTING THE LOCAL BLOCKCHAIN (replaces Ganache)
+
+In terminal 1 type:
+
+npm run node
+
+You should see:
+Started HTTP and WebSocket JSON-RPC server at http://127.0.0.1:8545/
+followed by 20 accounts, each with 10000 ETH, and their private keys.
+Leave this terminal open: closing it stops the blockchain.
+This terminal is also where you will see the transactions (like the Ganache Transactions tab).
+
+Note the differences with Ganache:
+  Ganache:      http://127.0.0.1:7545   Chain ID 1337    10 accounts with 100 ETH
+  Hardhat node: http://127.0.0.1:8545   Chain ID 31337   20 accounts with 10000 ETH
+
+IMPORTANT: the Hardhat node keeps everything in memory. When you stop it and start it
+again, the blockchain is empty: you must deploy the contract again (next step), and in
+MetaMask, with Hardhat Local selected, go to Settings -> Developer tools ->
+Delete activity and nonce data (otherwise you get nonce errors).
+(Older MetaMask versions: Settings -> Advanced -> Clear activity tab data.)
+
+DEPLOYING THE CONTRACT (replaces truffle migrate)
+
+In terminal 2 type:
+
+npm run deploy
+
+You should see:
+Adoption deployed to 0x... (chain 31337)
+Wrote src/Adoption.json
+The file src/Adoption.json tells the web page where the contract is.
+
+STARTING THE WEB PAGE
+
+In terminal 2 type:
+
+npm run dev
+
+The Pet Shop page opens at http://localhost:3000
+Leave this terminal open too.
+
+IMPORTANT: make Firefox your DEFAULT BROWSER before you start (Windows Settings -> Apps ->
+Default apps -> Web browser -> Firefox). npm run dev opens the page in the default browser,
+and in our tests Firefox could not open the Pet Shop page while another browser was the default.
+If you change the default browser after starting, stop everything (Ctrl+C in both terminals)
+and run all the commands again: npm run node, npm run deploy and npm run dev.
+The page then opens in Firefox and works correctly.
+
+SET UP METAMASK
+
+Follow Part A of MetaMaskSetup.txt (in this folder). In short: install MetaMask in Firefox,
+create a NEW wallet (do not import "test test ... junk": that makes MetaMask very slow),
+turn off Basic functionality, add the Hardhat Local network (http://127.0.0.1:8545,
+chain ID 31337), and import Hardhat Account #0 with its private key.
+The Pet Shop needs only this one account: Account 1, 0xf39F...2266 (MetaMask calls it
+"Imported Account 1"). It is Account #0 at the top of the list printed by the Hardhat node
+in terminal 1.
+
+CONNECTING THE PET SHOP PAGE TO METAMASK (the tricky part)
+
+1. On the Pet Shop page press the Connect Wallet button.
+   NO POP-UP WINDOW APPEARS. Instead, the MetaMask fox icon in the Firefox toolbar
+   gets a blue circle with a 1 inside. This means a request is waiting.
+2. Click the fox icon. The MetaMask side panel opens with a Connect button.
+   Press Connect.
+   (If you press Connect Wallet on the page again before doing this, you get an error with
+   code -32002: "request already pending". Just click the fox icon and approve it.)
+3. Go back to the Pet Shop page, reload it (F5) and press Connect Wallet again.
+   The button on the page should now show: Connected: 0xf39f...2266
+   (no pop-up this time; the site is already allowed to connect)
+   Also check that the MetaMask side panel says MetaMask is connected to localhost:3000.
+
+ADOPTING A PET
+
+4. Press Adopt on any pet.
+   The MetaMask side panel opens asking you to confirm the transaction
+   (adoption is free, but gas is required). Press Confirm (the button says Confirm, not Accept).
+   If the panel does not open, look for the blue circle on the fox icon and click it.
+5. The pet's button on the Pet Shop page changes to Success.
+   Reload the page: it still shows Success, because the adoption is stored on the blockchain.
+
+If something goes wrong, the Pet Shop page shows a message with the Step, Code and Message.
+Code 4001  = the request was rejected (you pressed Reject, or the MetaMask window closed)
+Code -32002 = a request is already waiting in MetaMask: click the fox icon
+More details: press F12 in Firefox -> Console tab.
+
+CHECKING THE TRANSACTION (for the homework)
+
+In the Hardhat node terminal (terminal 1) look for the lines that start with
+eth_sendRawTransaction. Your adoption looks like this:
+
+eth_sendRawTransaction
+  Contract call:       Adoption#adopt
+  Transaction:         0xb28965b532a387aa8941a4ca39e5e31baee6955c9e89b6b03552046633af2bb4
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0xe7f1725e7734ce288f8367e1bb143e90bb3f0512
+  Value:               0 ETH
+  Gas used:            43722 of 43722
+  Block #3:            0x1003b1fbb3efe627f5fb307ab6244900ff7071aa918078dc9ffe0b71de18767a
+
+The Transaction hash is not very helpful and can be ignored. What you need to look at is:
+From = your MetaMask account (the account that pays the gas)
+To   = the Adoption contract address (the same address printed by npm run deploy)
+Contract call = the function you called (adopt)
+
+In MetaMask the transaction is in the Activity tab, as long as the Hardhat Local network is selected.
+Click the transaction to see the details and compare the From/To addresses and the
+transaction hash with the ones in the Hardhat node terminal. They should be the same.
+
+For the homework, take a print screen of the pet adoption transaction in MetaMask and of the
+corresponding transaction in the Hardhat node terminal.
+
+WHEN YOU ARE DONE
+Stop the web page and the node by pressing Ctrl+C in each terminal.
+If Ctrl+C does nothing: if the window title starts with "Select", you clicked inside the
+window and Ctrl+C only copies text. Press Esc first, then Ctrl+C. If the terminal asks
+"Terminate batch job (Y/N)?", type Y and press Enter. Closing the window (X) also stops it.
+Next time: npm run node (terminal 1), then npm run deploy and npm run dev (terminal 2),
+and in MetaMask: Settings -> Developer tools -> Delete activity and nonce data.
+
+ADDENDUM: QUICK START, STEP BY STEP (every time you work on the project)
+
+1. Open two terminals in the project folder
+   Open File Explorer and go to the Petshop_Hardhat folder.
+   Click the address bar, type cmd and press Enter. A terminal opens in the project folder.
+   Do it again to get a second terminal.
+   First time only (or after deleting node_modules), in either terminal type:
+
+   npm install
+
+2. Terminal 1: start the Hardhat node (the blockchain)
+
+   npm run node
+
+   You should see:
+   Started HTTP and WebSocket JSON-RPC server at http://127.0.0.1:8545/
+   followed by 20 accounts with 10000 ETH each.
+   Leave this terminal open: closing it stops the blockchain. Your transactions appear here.
+
+3. Terminal 2: deploy the contract
+
+   npm run deploy
+
+   You should see:
+   Adoption deployed to 0x... (chain 31337)
+   Wrote src/Adoption.json
+
+4. Terminal 2: start the web server
+
+   npm run dev
+
+   The Pet Shop page opens at http://localhost:3000
+   Leave this terminal open too.
+
+5. Open the page in Firefox
+   The web server opens the page in your default browser. Firefox must be the default browser:
+   otherwise Firefox may not be able to open the Pet Shop page. If you have to change the
+   default browser, stop both terminals (Ctrl+C) and start again from step 2.
+
+6. Connect and adopt in Firefox
+   - If you restarted the node since you last used MetaMask, first clear its old history:
+     MetaMask -> Settings -> Developer tools -> Delete activity and nonce data
+     (older MetaMask versions: Settings -> Advanced -> Clear activity tab data)
+   - Make sure the MetaMask network is Hardhat Local.
+   - Click Connect Wallet. If the fox icon shows a blue 1, click it and press Connect.
+     Then reload the page (F5) and click Connect Wallet again.
+     The button shows: Connected: 0xf39f...2266
+     The MetaMask side panel should say it is connected to localhost:3000.
+   - Click Adopt on a pet, press Confirm (not Accept) in the MetaMask side panel,
+     and the pet's button changes to Success.
+
+If a terminal says "address already in use" (port 8545 or 3000), another copy of the
+node or web server is still running. Close it (Ctrl+C in its terminal) and try again.
+
+If MetaMask is very slow (windows take a long time to open), see
+Part D of MetaMaskSetup.txt.
+
+Stopping everything
+   Press Ctrl+C in each terminal (answer Y if asked), then close the terminals.
+   The blockchain is wiped when the node stops, so all adoptions are lost.
+   Next time start again from step 2.

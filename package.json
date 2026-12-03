@@ -1,0 +1,21 @@
+{
+  "name": "pet-shop",
+  "version": "2.0.0",
+  "description": "Pet Shop dapp (Hardhat 3 + MetaMask + ethers.js v6)",
+  "type": "module",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "node": "hardhat node",
+    "deploy": "hardhat run scripts/deploy.js --network localhost",
+    "dev": "lite-server"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "^4.2.2",
+    "ethers": "^6.17.0",
+    "hardhat": "^3.22.0",
+    "lite-server": "^2.3.0"
+  }
+}

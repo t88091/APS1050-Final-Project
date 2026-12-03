@@ -1,0 +1,36 @@
+DIFFERENCES BETWEEN THE WEBSITE IN pet-shop-box-master-completed_button AND IN Petshop_Hardhat
+
+Only the website folder (src) is compared. All other files in src (CSS, fonts, images,
+pets.json) are identical.
+
+src/js/app.js  (REWRITTEN)
+  The original uses Truffle's truffle-contract and old web3 calls.
+  The Hardhat version uses ethers.js v6 (web3.js was retired in 2025):
+    new ethers.BrowserProvider(window.ethereum)
+    new ethers.Contract(address, abi, provider)
+    getAdopters()
+    connect(signer).adopt(id), then tx.wait()
+  (Web3_vs_ethers.txt compares it with the earlier web3.js v4 version.)
+  It also adds the Connect Wallet logic, switches MetaMask to chain 31337 (the Hardhat
+  network), and shows error alerts with the step and error code.
+
+src/index.html  (TWO LINES CHANGED)
+  Removed: <script src="js/truffle-contract.js"></script>
+  Changed: <script src="js/web3.min.js"></script> -> <script src="js/ethers.umd.min.js"></script>
+
+src/js/web3.min.js  (ONLY IN pet-shop-box-master)
+  Old web3 0.x build. Replaced by src/js/ethers.umd.min.js (ethers.js 6.17.0, copied from
+  node_modules/ethers/dist/).
+
+src/js/truffle-contract.js  (ONLY IN pet-shop-box-master)
+  Not needed with Hardhat.
+
+src/Adoption.json  (ONLY IN Petshop_Hardhat)
+  Created by npm run deploy. Holds the contract's address, chain ID and ABI.
+  It replaces Truffle's build/contracts/Adoption.json.
+
+ALSO DIFFERENT (web server config, next to src)
+
+bs-config.json
+  Original: "baseDir": ["./src", "./build/contracts"]
+  Hardhat:  "baseDir": ["./src"]

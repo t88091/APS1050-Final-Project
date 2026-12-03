@@ -1,0 +1,35 @@
+PET SHOP: WEB3.JS v4 -> ETHERS.JS v6, WHAT CHANGED IN src/js/app.js
+
+Promises and async/await did not change: both libraries return promises, so every
+async function and every await is still there. What changed are the library calls.
+
+                      web3.js v4 (before 2026-11-23)                ethers.js v6 (now)
+Library file          js/web3.min.js  (global Web3)                 js/ethers.umd.min.js  (global ethers)
+With MetaMask         new Web3(window.ethereum)                     new ethers.BrowserProvider(window.ethereum)
+Without a wallet      new Web3("http://127.0.0.1:8545")             new ethers.JsonRpcProvider("http://127.0.0.1:8545")
+The contract          new web3.eth.Contract(abi, address)           new ethers.Contract(address, abi, provider)
+Read                  contract.methods.getAdopters().call()         contract.getAdopters()
+Accounts              web3.eth.getAccounts()   -> addresses         provider.listAccounts()  -> signers
+Send a transaction    contract.methods.adopt(id)                    const tx = await contract.connect(signer).adopt(id)
+                        .send({ from: accounts[0] })                await tx.wait()
+Zero address          our own ZERO_ADDRESS constant                 ethers.ZeroAddress
+User clicks Reject    error.code === 4001                           error.code === "ACTION_REJECTED"
+Revert reason         buried in the error (the other exercises      error.reason (e.g. "Invalid pet id")
+                        use a regex, errorReason())
+
+THE ONE CHANGE THAT IS EASY TO GET WRONG
+web3's .send() waits until the transaction is in a block. ethers' adopt(id) returns as soon as the
+transaction is SENT. Without "await tx.wait()" the page re-reads the adopters too early and the
+button does not turn into "Success".
+
+ALSO GOOD TO KNOW
+- ethers estimates the gas before sending, and the estimate fails with the revert reason, so a
+  transaction that would revert is stopped before MetaMask opens. The other exercises (HelloWorldUI,
+  Election, Greeter) rely on this instead of the .call() dry runs of their web3 versions.
+- A contract made with a provider can only read. connect(signer) gives a copy that can also send.
+- Numbers: both return BigInt for uint, so that code would not change.
+
+UNCHANGED
+ensureHardhatNetwork() and connectWallet(): they call window.ethereum.request(...) directly
+(MetaMask's own API), not web3 or ethers. The pet cards, pets.json, the contract, the Solidity
+tests, deploy.js and hardhat.config.js.
